@@ -1,0 +1,381 @@
+// EA Sound — navegación, animaciones, galería y contacto.
+
+const header = document.getElementById('site-header');
+const navToggle = document.querySelector('.nav-toggle');
+const mainNav = document.getElementById('main-nav');
+const navLinks = [...document.querySelectorAll('.main-nav a')];
+const sections = [...document.querySelectorAll('main section[id]')];
+const languageToggle = document.getElementById('language-toggle');
+
+// Traducción completa ES/EN. El contenido original en español se conserva
+// para poder alternar instantáneamente sin volver a cargar la página.
+const englishText = {
+  'Saltar al contenido': 'Skip to content',
+  'Inicio': 'Home',
+  'Servicios': 'Services',
+  'Paquete': 'Package',
+  'Galería': 'Gallery',
+  'Contacto': 'Contact',
+  'Cotiza tu evento': 'Get a quote',
+  'Música · Energía · Momentos': 'Music · Energy · Moments',
+  'Tu evento.': 'Your event.',
+  'Nuestro sonido.': 'Our sound.',
+  'Transformamos tu celebración en una experiencia que se escucha, se siente y se recuerda.': 'We turn your celebration into an experience you can hear, feel, and remember.',
+  'Cotiza tu fecha': 'Check your date',
+  'Ver paquete': 'View package',
+  'de ambiente': 'of great vibes',
+  '5 en 1': '5 in 1',
+  'servicio completo': 'complete service',
+  'hecho para ti': 'made for you',
+  'Show en vivo': 'Live show',
+  'Descubre': 'Discover',
+  'El soundtrack': 'The soundtrack',
+  'de tu mejor noche': 'to your best night',
+  'Detrás de la música': 'Behind the music',
+  'Más que un DJ,': 'More than a DJ,',
+  'el ritmo de tu celebración.': 'the rhythm of your celebration.',
+  'Soy DJ Moy, apasionado por crear ambientes que conectan a las personas y mantienen la pista encendida.': 'I’m DJ Moy, passionate about creating atmospheres that bring people together and keep the dance floor alive.',
+  'En EA Sound cuidamos cada detalle: desde el primer anuncio hasta la última canción. Adaptamos la música, la iluminación y la energía a tu estilo, tus invitados y ese momento que llevas tanto tiempo planeando.': 'At EA Sound, we take care of every detail—from the first announcement to the final song. We tailor the music, lighting, and energy to your style, your guests, and the moment you have been planning for so long.',
+  'Bodas': 'Weddings',
+  'XV años': 'Quinceañeras',
+  'Corporativos': 'Corporate events',
+  'Cumpleaños': 'Birthdays',
+  'Graduaciones': 'Graduations',
+  'Hablemos de tu evento': 'Let’s talk about your event',
+  'Producción completa': 'Full production',
+  'Todo lo que tu noche': 'Everything your night',
+  'necesita.': 'needs.',
+  'Un solo equipo, todos los elementos coordinados para que tú solo te preocupes por disfrutar.': 'One team, every element coordinated, so all you have to do is enjoy.',
+  'DJ profesional': 'Professional DJ',
+  'Selección musical personalizada y lectura de pista para mantener la energía en el punto exacto.': 'Custom music selection and expert crowd reading to keep the energy exactly where it needs to be.',
+  'Sonido profesional': 'Professional sound',
+  'Audio limpio, potente y equilibrado para que cada canción y cada palabra se escuchen perfecto.': 'Clean, powerful, balanced audio so every song and every word sounds perfect.',
+  'Iluminación': 'Lighting',
+  'Luces dinámicas que transforman el espacio y acompañan el ritmo de cada momento.': 'Dynamic lighting that transforms the space and follows the rhythm of every moment.',
+  'Maestro de ceremonias': 'Master of ceremonies',
+  'Presentación clara y natural para enlazar los momentos importantes de tu evento.': 'Clear, natural hosting that connects every important moment of your event.',
+  'Montaje y desmontaje': 'Setup and teardown',
+  'Llegamos, instalamos, probamos y retiramos todo el equipo con orden y puntualidad.': 'We arrive, install, test, and remove all equipment with care and punctuality.',
+  'La experiencia completa': 'The complete experience',
+  'Una noche grande.': 'One big night.',
+  'Un paquete simple.': 'One simple package.',
+  'Sin cargos confusos ni piezas sueltas. Lo esencial para que tu celebración suene y se vea increíble, coordinado por un solo equipo.': 'No confusing fees or separate pieces. Everything your celebration needs to look and sound amazing, coordinated by one team.',
+  'Fechas limitadas': 'Limited dates',
+  'Reserva con anticipación para asegurar tu día.': 'Book early to secure your date.',
+  'Más elegido': 'Most popular',
+  'Paquete Principal': 'Main Package',
+  'por evento': 'per event',
+  'Maestro de ceremonias para presentar': 'Master of ceremonies and hosting',
+  'Hasta 6 horas de evento': 'Up to 6 hours of event time',
+  'Reserva este paquete': 'Book this package',
+  'Sujeto a disponibilidad de fecha y ubicación.': 'Subject to date and location availability.',
+  'Momentos en acción': 'Moments in action',
+  'Así se vive': 'This is the',
+  'EA Sound.': 'EA Sound experience.',
+  'Luces arriba. Música lista. Personas celebrando. Cada evento tiene su propia energía.': 'Lights up. Music ready. People celebrating. Every event has its own energy.',
+  'Noches inolvidables': 'Unforgettable nights',
+  'Toda la energía': 'All the energy',
+  'Producción visual': 'Visual production',
+  'Tu celebración': 'Your celebration',
+  'Imágenes de muestra. Próximamente: momentos reales de EA Sound.': 'Sample images. Coming soon: real EA Sound moments.',
+  'Lo dicen quienes celebraron': 'From those who celebrated',
+  'Buenas noches.': 'Great nights.',
+  'Mejores recuerdos.': 'Even better memories.',
+  '“La pista estuvo llena toda la noche. DJ Moy entendió perfecto lo que queríamos y la iluminación se veía increíble.”': '“The dance floor was full all night. DJ Moy understood exactly what we wanted, and the lighting looked incredible.”',
+  'Boda': 'Wedding',
+  '“Súper puntual, profesional y atento. Coordinó cada presentación y mantuvo a todos disfrutando hasta el final.”': '“Very punctual, professional, and attentive. He coordinated every announcement and kept everyone enjoying the party until the end.”',
+  '“El sonido fue excelente y la selección musical tuvo algo para todos. Nuestro evento fue todo un éxito.”': '“The sound was excellent, and the music selection had something for everyone. Our event was a complete success.”',
+  'Evento corporativo': 'Corporate event',
+  'Testimonios de muestra para previsualizar el diseño.': 'Sample testimonials for design preview purposes.',
+  'Hagamos ruido': 'Let’s make some noise',
+  'Tu fecha puede ser': 'Your date could be',
+  'la próxima gran noche.': 'the next big night.',
+  'Cuéntame lo que estás planeando. Te responderé con disponibilidad y una cotización pensada para tu evento.': 'Tell me what you are planning. I’ll reply with availability and a quote tailored to your event.',
+  'Llámame': 'Call me',
+  'Escríbeme': 'Email me',
+  'Sígueme': 'Follow me',
+  'EA Sound en Facebook': 'EA Sound on Facebook',
+  'Cotización rápida': 'Quick quote',
+  'Nombre completo': 'Full name',
+  'Escribe tu nombre.': 'Enter your name.',
+  'Teléfono': 'Phone',
+  'Escribe un teléfono válido.': 'Enter a valid phone number.',
+  'Correo': 'Email',
+  'Escribe un correo válido.': 'Enter a valid email address.',
+  'Tipo de evento': 'Event type',
+  'Selecciona uno': 'Select one',
+  'Graduación': 'Graduation',
+  'Otro': 'Other',
+  'Selecciona el tipo de evento.': 'Select an event type.',
+  'Fecha del evento': 'Event date',
+  'Selecciona una fecha.': 'Select a date.',
+  'Cuéntame un poco más': 'Tell me a little more',
+  'Enviar por WhatsApp': 'Send via WhatsApp',
+  'Tus datos solo se usarán para preparar tu cotización.': 'Your information will only be used to prepare your quote.',
+  'El sonido que convierte momentos en recuerdos.': 'The sound that turns moments into memories.',
+  'EA Sound, DJ Moy. Todos los derechos reservados.': 'EA Sound, DJ Moy. All rights reserved.',
+  'Hecho para noches inolvidables': 'Made for unforgettable nights',
+  'Cotiza aquí': 'Get a quote'
+};
+
+const englishAttributes = {
+  'Cambiar página a inglés': 'Switch page to Spanish',
+  'EA Sound, DJ Moy - Inicio': 'EA Sound, DJ Moy - Home',
+  'Logotipo de DJ Moy': 'DJ Moy logo',
+  'Abrir menú': 'Open menu',
+  'Cerrar menú': 'Close menu',
+  'Navegación principal': 'Main navigation',
+  'Identidad visual de DJ Moy': 'DJ Moy visual identity',
+  'Desplazarse a Sobre mí': 'Scroll to About me',
+  'Tipos de eventos': 'Event types',
+  'Ampliar imagen: escenario iluminado en un evento': 'Enlarge image: illuminated event stage',
+  'Escenario iluminado durante un evento': 'Illuminated stage during an event',
+  'Ampliar imagen: público disfrutando un concierto': 'Enlarge image: crowd enjoying a concert',
+  'Público disfrutando música y luces': 'Crowd enjoying music and lights',
+  'Ampliar imagen: luces de espectáculo': 'Enlarge image: show lighting',
+  'Luces azules y violetas de espectáculo': 'Blue and violet show lighting',
+  'Ampliar imagen: fiesta con iluminación': 'Enlarge image: party with lighting',
+  'Fiesta con iluminación de colores': 'Party with colorful lighting',
+  '5 de 5 estrellas': '5 out of 5 stars',
+  'Enlaces del pie de página': 'Footer links',
+  'Correo': 'Email',
+  'Cotizar por WhatsApp': 'Get a quote on WhatsApp',
+  'Vista ampliada de la galería': 'Expanded gallery view',
+  'Cerrar imagen': 'Close image',
+  'Vista ampliada del evento': 'Expanded event view',
+  'Tu nombre': 'Your name',
+  '(956) 000-0000': '(956) 000-0000',
+  'tu@correo.com': 'you@email.com',
+  'Lugar, horario, número aproximado de invitados...': 'Venue, schedule, approximate number of guests...'
+};
+
+const textNodes = [];
+const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+let textNode;
+while ((textNode = walker.nextNode())) {
+  const original = textNode.nodeValue.trim();
+  if (original) textNodes.push({ node: textNode, original });
+}
+
+const translatedAttributes = [];
+document.querySelectorAll('[aria-label], [alt], [placeholder]').forEach((element) => {
+  ['aria-label', 'alt', 'placeholder'].forEach((attribute) => {
+    if (element.hasAttribute(attribute)) {
+      translatedAttributes.push({ element, attribute, original: element.getAttribute(attribute) });
+    }
+  });
+});
+
+let currentLanguage = 'es';
+
+const setLanguage = (language, savePreference = true) => {
+  currentLanguage = language === 'en' ? 'en' : 'es';
+  document.documentElement.lang = currentLanguage;
+  languageToggle.dataset.language = currentLanguage;
+  languageToggle.setAttribute('aria-pressed', String(currentLanguage === 'en'));
+  languageToggle.setAttribute('aria-label', currentLanguage === 'es' ? 'Cambiar página a inglés' : 'Switch page to Spanish');
+
+  textNodes.forEach(({ node, original }) => {
+    const translated = englishText[original];
+    const replacement = currentLanguage === 'en' && translated ? translated : original;
+    node.nodeValue = node.nodeValue.replace(node.nodeValue.trim(), replacement);
+  });
+
+  translatedAttributes.forEach(({ element, attribute, original }) => {
+    const translated = englishAttributes[original];
+    element.setAttribute(attribute, currentLanguage === 'en' && translated ? translated : original);
+  });
+
+  document.title = currentLanguage === 'en'
+    ? 'EA Sound, DJ Moy | DJ and event production'
+    : 'EA Sound, DJ Moy | DJ y producción para eventos';
+
+  document.querySelector('meta[name="description"]').content = currentLanguage === 'en'
+    ? 'EA Sound, DJ Moy: professional DJ, sound, lighting, and hosting for weddings, quinceañeras, corporate events, birthdays, and graduations.'
+    : 'EA Sound, DJ Moy: DJ profesional, sonido, iluminación y conducción para bodas, XV años, eventos corporativos, cumpleaños y graduaciones.';
+  document.querySelector('meta[property="og:title"]').content = currentLanguage === 'en'
+    ? 'EA Sound, DJ Moy | Your event, our sound'
+    : 'EA Sound, DJ Moy | Tu evento, nuestro sonido';
+  document.querySelector('meta[property="og:description"]').content = currentLanguage === 'en'
+    ? 'DJ, sound, lighting, and hosting for an unforgettable night.'
+    : 'DJ, sonido, iluminación y conducción para crear una noche inolvidable.';
+
+  document.querySelector('.pricing-card .button').href = currentLanguage === 'en'
+    ? 'https://wa.me/19566482152?text=Hello%20DJ%20Moy%2C%20I%20want%20to%20book%20the%20%24700%20Main%20Package.'
+    : 'https://wa.me/19566482152?text=Hola%20DJ%20Moy%2C%20quiero%20reservar%20el%20Paquete%20Principal%20de%20%24700.';
+  document.querySelector('.whatsapp-float').href = currentLanguage === 'en'
+    ? 'https://wa.me/19566482152?text=Hello%20DJ%20Moy%2C%20I%20would%20like%20a%20quote%20for%20an%20event.'
+    : 'https://wa.me/19566482152?text=Hola%20DJ%20Moy%2C%20quiero%20cotizar%20un%20evento.';
+
+  if (savePreference) {
+    try { localStorage.setItem('ea-sound-language', currentLanguage); } catch (error) { /* Storage may be unavailable. */ }
+  }
+};
+
+languageToggle.addEventListener('click', () => setLanguage(currentLanguage === 'es' ? 'en' : 'es'));
+
+let preferredLanguage = 'es';
+try { preferredLanguage = localStorage.getItem('ea-sound-language') || 'es'; } catch (error) { /* Use Spanish by default. */ }
+setLanguage(preferredLanguage, false);
+
+// Header fijo y menú móvil.
+const updateHeader = () => header.classList.toggle('scrolled', window.scrollY > 20);
+
+const closeMenu = () => {
+  navToggle.classList.remove('active');
+  navToggle.setAttribute('aria-expanded', 'false');
+  navToggle.setAttribute('aria-label', currentLanguage === 'en' ? 'Open menu' : 'Abrir menú');
+  mainNav.classList.remove('open');
+  document.body.classList.remove('nav-open');
+};
+
+navToggle.addEventListener('click', () => {
+  const isOpen = navToggle.getAttribute('aria-expanded') === 'true';
+  navToggle.classList.toggle('active', !isOpen);
+  navToggle.setAttribute('aria-expanded', String(!isOpen));
+  navToggle.setAttribute('aria-label', isOpen
+    ? (currentLanguage === 'en' ? 'Open menu' : 'Abrir menú')
+    : (currentLanguage === 'en' ? 'Close menu' : 'Cerrar menú'));
+  mainNav.classList.toggle('open', !isOpen);
+  document.body.classList.toggle('nav-open', !isOpen);
+});
+
+navLinks.forEach((link) => link.addEventListener('click', closeMenu));
+window.addEventListener('scroll', updateHeader, { passive: true });
+updateHeader();
+
+// Revelado progresivo respetando preferencias de accesibilidad.
+const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+const revealItems = document.querySelectorAll('.reveal');
+
+if (reduceMotion || !('IntersectionObserver' in window)) {
+  revealItems.forEach((item) => item.classList.add('visible'));
+} else {
+  const revealObserver = new IntersectionObserver((entries, observer) => {
+    entries.forEach((entry) => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.12, rootMargin: '0px 0px -35px' });
+
+  revealItems.forEach((item) => revealObserver.observe(item));
+}
+
+// Resalta la sección visible en la navegación.
+if ('IntersectionObserver' in window) {
+  const sectionObserver = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      if (!entry.isIntersecting) return;
+      navLinks.forEach((link) => {
+        link.classList.toggle('active', link.getAttribute('href') === `#${entry.target.id}`);
+      });
+    });
+  }, { rootMargin: '-35% 0px -55%', threshold: 0 });
+
+  sections.forEach((section) => sectionObserver.observe(section));
+}
+
+// Galería ampliable.
+const lightbox = document.getElementById('lightbox');
+const lightboxImage = lightbox.querySelector('img');
+const lightboxClose = lightbox.querySelector('.lightbox-close');
+
+document.querySelectorAll('.gallery-item').forEach((item) => {
+  item.addEventListener('click', () => {
+    lightboxImage.src = item.dataset.full;
+    lightboxImage.alt = item.querySelector('img').alt;
+    lightbox.showModal();
+  });
+});
+
+const closeLightbox = () => {
+  lightbox.close();
+  lightboxImage.src = '';
+};
+
+lightboxClose.addEventListener('click', closeLightbox);
+lightbox.addEventListener('click', (event) => {
+  if (event.target === lightbox) closeLightbox();
+});
+
+// Formulario: valida los datos y abre una conversación prellenada en WhatsApp.
+const form = document.getElementById('contact-form');
+const formStatus = document.getElementById('form-status');
+const dateInput = document.getElementById('event-date');
+const today = new Date();
+const localToday = new Date(today.getTime() - today.getTimezoneOffset() * 60000).toISOString().split('T')[0];
+dateInput.min = localToday;
+
+const validators = {
+  name: (value) => value.trim().length >= 2,
+  phone: (value) => value.replace(/\D/g, '').length >= 10,
+  email: (value) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value),
+  eventType: (value) => Boolean(value),
+  eventDate: (value) => Boolean(value) && value >= localToday
+};
+
+const validateField = (field) => {
+  const validator = validators[field.name];
+  if (!validator) return true;
+  const isValid = validator(field.value);
+  field.closest('.form-field').classList.toggle('invalid', !isValid);
+  field.setAttribute('aria-invalid', String(!isValid));
+  return isValid;
+};
+
+form.querySelectorAll('input, select').forEach((field) => {
+  field.addEventListener('blur', () => validateField(field));
+  field.addEventListener('input', () => {
+    if (field.closest('.form-field').classList.contains('invalid')) validateField(field);
+  });
+});
+
+form.addEventListener('submit', (event) => {
+  event.preventDefault();
+  const requiredFields = [...form.querySelectorAll('[required]')];
+  const isValid = requiredFields.map(validateField).every(Boolean);
+
+  if (!isValid) {
+    formStatus.textContent = currentLanguage === 'en'
+      ? 'Review the highlighted fields to continue.'
+      : 'Revisa los campos marcados para continuar.';
+    formStatus.style.color = '#ff77a4';
+    form.querySelector('.invalid input, .invalid select')?.focus();
+    return;
+  }
+
+  const data = new FormData(form);
+  const dateLocale = currentLanguage === 'en' ? 'en-US' : 'es-MX';
+  const formattedDate = new Intl.DateTimeFormat(dateLocale, { dateStyle: 'long' }).format(new Date(`${data.get('eventDate')}T12:00:00`));
+  const message = currentLanguage === 'en'
+    ? [
+        'Hello DJ Moy, I would like a quote for an event.',
+        '',
+        `Name: ${data.get('name')}`,
+        `Phone: ${data.get('phone')}`,
+        `Email: ${data.get('email')}`,
+        `Event type: ${englishText[data.get('eventType')] || data.get('eventType')}`,
+        `Date: ${formattedDate}`,
+        `Details: ${data.get('message') || 'To be determined'}`
+      ].join('\n')
+    : [
+        'Hola DJ Moy, quiero cotizar un evento.',
+        '',
+        `Nombre: ${data.get('name')}`,
+        `Teléfono: ${data.get('phone')}`,
+        `Correo: ${data.get('email')}`,
+        `Tipo de evento: ${data.get('eventType')}`,
+        `Fecha: ${formattedDate}`,
+        `Detalles: ${data.get('message') || 'Por definir'}`
+      ].join('\n');
+
+  formStatus.textContent = currentLanguage === 'en'
+    ? 'Opening WhatsApp with your information…'
+    : 'Abriendo WhatsApp con tu información…';
+  formStatus.style.color = '#a6f6bd';
+  window.open(`https://wa.me/19566482152?text=${encodeURIComponent(message)}`, '_blank', 'noopener,noreferrer');
+});
+
+document.getElementById('current-year').textContent = new Date().getFullYear();
